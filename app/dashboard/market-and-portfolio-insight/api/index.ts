@@ -5,6 +5,7 @@ import { HttpAuthService } from "@/lib/httpService";
 import { IResponse } from "@/types/utils";
 import {
   EventTypeCount,
+  MarketNegativeEquityHoldingInvestor,
   MarketNegativeEquityHoldingScrip,
   MarketSpotDataInvestorDrilldown,
   MarketZGroupDataInvestorDrilldown,
@@ -32,6 +33,18 @@ class MarketAndTradeInsightAPI extends Common {
   getNegativeEquityHoldingScrips(signal?: AbortSignal) {
     return this.http.get<IResponse<MarketNegativeEquityHoldingScrip[]>>(
       "dashboards/market-negative-equity-holding-scrip-analysis/",
+      { signal },
+    );
+  }
+
+  getNegativeEquityHoldingInvestors(
+    companyName: string,
+    signal?: AbortSignal,
+  ) {
+    const params = new URLSearchParams({ comapany_name: companyName });
+
+    return this.http.get<IResponse<MarketNegativeEquityHoldingInvestor[] | null>>(
+      `dashboards/market-negative-equity-holding-investor-wise-analysis/?${params.toString()}`,
       { signal },
     );
   }
