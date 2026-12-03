@@ -77,12 +77,14 @@ export function MarketSpotInvestorDrilldownDataTable({
       cashDeposit: summary.cashDeposit + row.cashDeposit,
       nonCashDeposit: summary.nonCashDeposit + row.nonCashDeposit,
       usedExcessLbslFund: summary.usedExcessLbslFund + row.usedExcessLbslFund,
+      spotSellAmount: summary.spotSellAmount + row.spotSellAmount,
     }),
     {
       spotBuyAmount: 0,
       cashDeposit: 0,
       nonCashDeposit: 0,
       usedExcessLbslFund: 0,
+      spotSellAmount: 0,
     }
   );
   const formatTotal = (value: number) => numberToMillionsString(value);
@@ -91,6 +93,7 @@ export function MarketSpotInvestorDrilldownDataTable({
     cashDeposit: totals.cashDeposit,
     nonCashDeposit: totals.nonCashDeposit,
     usedExcessLbslFund: totals.usedExcessLbslFund,
+    spotSellAmount: totals.spotSellAmount,
   };
   const visibleColumns = table.getVisibleLeafColumns();
   const labelColumnId = visibleColumns.find(
