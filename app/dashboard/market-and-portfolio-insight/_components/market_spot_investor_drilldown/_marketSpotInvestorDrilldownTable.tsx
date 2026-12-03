@@ -29,6 +29,7 @@ import { marketSpotInvestorDrilldownColumns } from "./_marketSpotInvestorDrilldo
 import { DataTablePagination } from "./_marketSpotInvestorDrilldownTablePagination";
 import { DataTableToolbar } from "./_marketSpotInvestorDrilldownTableToolbar";
 
+
 interface MarketSpotInvestorDrilldownDataTableProps {
   data: MarketSpotDataInvestorDrilldown[];
 }
@@ -125,7 +126,7 @@ export function MarketSpotInvestorDrilldownDataTable({
                 </TableRow>
               ))}
             </TableHeader>
-            <TableBody>
+            <TableBody> 
               {table.getRowModel().rows.length ? (
                 table.getRowModel().rows.map((row, index) => (
                   <TableRow
@@ -137,7 +138,7 @@ export function MarketSpotInvestorDrilldownDataTable({
                     {row.getVisibleCells().map((cell) => (
                       <TableCell
                         key={cell.id}
-                        className="border p-1 text-[0.8rem]"
+                        className="whitespace-normal break-words border p-1 text-[0.8rem]"
                       >
                         {flexRender(
                           cell.column.columnDef.cell,

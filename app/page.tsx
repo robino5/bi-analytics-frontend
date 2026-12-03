@@ -7,6 +7,7 @@ import {
   DEFAULT_ADMIN_REDIRECT_CUSTOMER_MANAGEMENT,
   DEFAULT_MANAGEMENT_REDIRECT,
   DEFAULT_RM_REDIRECT,
+  DEFAULT_MARKET_AND_PORTFOLIO_INSIGHT_REDIRECT
 } from "@/routes";
 import HomeClient from "@/components/HomeClient";
 
@@ -34,6 +35,9 @@ export default async function Home() {
     }
     else if (boardPermissions.customerManagement) {
       return <HomeClient redirectUrl={DEFAULT_ADMIN_REDIRECT_CUSTOMER_MANAGEMENT} role={role} accessToken={token} />;
+    }
+    else if (boardPermissions.marketAndPortfolioInsight) {
+      return <HomeClient redirectUrl={DEFAULT_MARKET_AND_PORTFOLIO_INSIGHT_REDIRECT} role={role} accessToken={token} />;
     }
   }
   if (["BRANCH_MANAGER", "CLUSTER_MANAGER"].includes(role)) {

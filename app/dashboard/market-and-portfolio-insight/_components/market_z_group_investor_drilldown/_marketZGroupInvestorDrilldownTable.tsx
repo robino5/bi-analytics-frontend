@@ -24,7 +24,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { MarketZGroupDataInvestorDrilldown } from "../../../trade-insights/types";
+import { MarketZGroupDataInvestorDrilldown } from "../../types";
 import { marketZGroupInvestorDrilldownColumns } from "./_marketZGroupInvestorDrilldownTableColumns";
 import { DataTablePagination } from "./_marketZGroupInvestorDrilldownTablePagination";
 import { DataTableToolbar } from "./_marketZGroupInvestorDrilldownTableToolbar";
@@ -137,7 +137,7 @@ export function MarketZGroupInvestorDrilldownDataTable({
                     {row.getVisibleCells().map((cell) => (
                       <TableCell
                         key={cell.id}
-                        className="border p-1 text-[0.8rem]"
+                        className="whitespace-normal break-words border p-1 text-[0.8rem]"
                       >
                         {flexRender(
                           cell.column.columnDef.cell,

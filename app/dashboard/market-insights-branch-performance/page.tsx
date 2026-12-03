@@ -2,7 +2,6 @@
 
 import { useState, useMemo, useEffect } from "react";
 import PageHeader from "@/components/PageHeader";
-import { Card, CardContent } from "@/components/ui/card";
 import { regionalBusinessPerformanceAPI } from "./api/market-insights-branch-performance";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import FilterSection from "./_component/FilterSection";

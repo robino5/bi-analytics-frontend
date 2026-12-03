@@ -79,12 +79,15 @@ export default function MarketAndTradeInsightPage() {
 
   return (
     <div className="mx-4">
-      <title>Market and Trade Insights - LBSL</title>
+      <title>Market and Portfolio Insights - LBSL</title>
       <meta
         name="description"
         content="operational management insights analytics"
       />
-      <PageHeader name="Market and Trade Insights" />
+      <PageHeader name="Market and Portfolio Insights" />
+      {/* <p className="mt-2 text-center text-lg italic text-red-600">
+        Note: This page is currently under development.
+      </p> */}
       <div className="grid grid-cols-12 gap-3 mt-2">
         {marketSpotInvestorDrilldown ? (
           <Card className="col-span-12 mb-2 mt-2 w-full min-w-0 max-w-full overflow-hidden bg-[#033e4a] shadow-xl">
@@ -92,7 +95,7 @@ export default function MarketAndTradeInsightPage() {
               <CardTitle className="flex items-center gap-2 text-white text-lg">
                 Monitoring of LBS Spot buy and fund using <LiveIndicator />
               </CardTitle>
-              <p className="text-lg font-bold text-red-500 ">
+              <p className="text-lg font-bold text-amber-200">
                 Total Client: {marketSpotInvestorDrilldown?.data?.length ?? 0}
                 {" | "}Total Company: {totalSpotInvestorCompanies}
                 {" | "}Total LBSL Fund:{" "}
@@ -133,7 +136,7 @@ export default function MarketAndTradeInsightPage() {
               <CardTitle className="flex items-center gap-2 text-white text-lg">
                 Monitoring of LBS Z-Group buy and fund using <LiveIndicator />
               </CardTitle>
-              <p className="text-lg font-bold text-red-500">
+              <p className="text-lg font-bold text-amber-200">
                 Total Client: {marketZGroupInvestorDrilldown?.data?.length ?? 0}
                 {" | "}Total Company: {totalZGroupInvestorCompanies}
                 {" | "}Total LBSL Fund:{" "}
@@ -167,12 +170,12 @@ export default function MarketAndTradeInsightPage() {
             className="col-span-12 mb-2 mt-2 shadow-xl"
           />
         )}
-        <Card className="col-span-12 md:col-span-9 shadow-xl bg-[#033e4a]">
+        <Card className="col-span-12 md:col-span-12 shadow-xl bg-[#033e4a]">
           <CardHeader className="bg-gradient-to-r from-teal-900 via-teal-600 to-teal-800 p-2 rounded-tl-lg rounded-tr-lg">
             <CardTitle className="text-white text-md text-lg flex items-center gap-2">
               Market Negative Equity Holding
             </CardTitle>
-            <p className="text-lg font-bold text-red-500">
+            <p className="text-lg font-bold text-amber-200">
               Total Companies: {records.length}
               {" | "}Total Investors:{" "}
               {new Intl.NumberFormat("en-BD").format(totalInvestors)}

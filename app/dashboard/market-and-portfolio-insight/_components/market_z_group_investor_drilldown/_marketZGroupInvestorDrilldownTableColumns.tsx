@@ -2,8 +2,9 @@
 
 import { ColumnDef } from "@tanstack/react-table";
 
-import { MarketZGroupDataInvestorDrilldown } from "../../../trade-insights/types";
+import { MarketZGroupDataInvestorDrilldown } from "../../types";
 import { DataTableColumnHeader } from "./_marketZGroupInvestorDrilldownTableHeader";
+import { numberToMillionsString } from "@/lib/utils";
 
 const formatNumber = (value: number) =>
   new Intl.NumberFormat("en-US", {
@@ -20,7 +21,9 @@ export const marketZGroupInvestorDrilldownColumns: ColumnDef<MarketZGroupDataInv
         <DataTableColumnHeader column={column} title="Symbol" />
       ),
       cell: ({ row }) => (
-        <div className="whitespace-nowrap">{row.original.symbol}</div>
+        <div className="max-w-[150px] whitespace-normal break-words">
+          {row.original.symbol}
+        </div>
       ),
     },
     {
@@ -30,7 +33,9 @@ export const marketZGroupInvestorDrilldownColumns: ColumnDef<MarketZGroupDataInv
         <DataTableColumnHeader column={column} title={"Investor\nCode"} />
       ),
       cell: ({ row }) => (
-        <div className="whitespace-nowrap">{row.original.investorCode}</div>
+        <div className="max-w-[150px] whitespace-normal break-words">
+          {row.original.investorCode}
+        </div>
       ),
     },
     {
@@ -52,7 +57,9 @@ export const marketZGroupInvestorDrilldownColumns: ColumnDef<MarketZGroupDataInv
         <DataTableColumnHeader column={column} title={"Account\nType"} />
       ),
       cell: ({ row }) => (
-        <div className="whitespace-nowrap">{row.original.accountType}</div>
+        <div className="max-w-[150px] whitespace-normal break-words">
+          {row.original.accountType}
+        </div>
       ),
     },
     {
@@ -63,7 +70,7 @@ export const marketZGroupInvestorDrilldownColumns: ColumnDef<MarketZGroupDataInv
       ),
       cell: ({ row }) => (
         <div className="text-right tabular-nums">
-          {formatNumber(row.original.currentBalance)}
+          {numberToMillionsString(row.original.currentBalance)}
         </div>
       ),
     },
@@ -75,7 +82,7 @@ export const marketZGroupInvestorDrilldownColumns: ColumnDef<MarketZGroupDataInv
       ),
       cell: ({ row }) => (
         <div className="text-right tabular-nums">
-          {formatNumber(row.original.ledgerBalance)}
+          {numberToMillionsString(row.original.ledgerBalance)}
         </div>
       ),
     },
@@ -87,7 +94,7 @@ export const marketZGroupInvestorDrilldownColumns: ColumnDef<MarketZGroupDataInv
       ),
       cell: ({ row }) => (
         <div className="text-right tabular-nums">
-          {formatNumber(row.original.usedExcessLbslFund)}
+          {numberToMillionsString(row.original.usedExcessLbslFund)}
         </div>
       ),
     },
@@ -98,7 +105,7 @@ export const marketZGroupInvestorDrilldownColumns: ColumnDef<MarketZGroupDataInv
         <DataTableColumnHeader column={column} title={"Z-Group Buy\nQty"} />
       ),
       cell: ({ row }) => (
-        <div className="whitespace-nowrap text-right tabular-nums">
+        <div className="whitespace-normal break-words text-right tabular-nums">
           {row.original.zBuyQty.toLocaleString()}
         </div>
       ),
@@ -111,7 +118,7 @@ export const marketZGroupInvestorDrilldownColumns: ColumnDef<MarketZGroupDataInv
       ),
       cell: ({ row }) => (
         <div className="text-right tabular-nums">
-          {formatNumber(row.original.zBuyAmount)}
+          {numberToMillionsString(row.original.zBuyAmount)}
         </div>
       ),
     },
@@ -123,7 +130,7 @@ export const marketZGroupInvestorDrilldownColumns: ColumnDef<MarketZGroupDataInv
       ),
       cell: ({ row }) => (
         <div className="text-right tabular-nums">
-          {formatNumber(row.original.cashDeposit)}
+          {numberToMillionsString(row.original.cashDeposit)}
         </div>
       ),
     },
@@ -135,7 +142,7 @@ export const marketZGroupInvestorDrilldownColumns: ColumnDef<MarketZGroupDataInv
       ),
       cell: ({ row }) => (
         <div className="text-right tabular-nums">
-          {formatNumber(row.original.nonCashDeposit)}
+          {numberToMillionsString(row.original.nonCashDeposit)}
         </div>
       ),
     },
@@ -146,7 +153,9 @@ export const marketZGroupInvestorDrilldownColumns: ColumnDef<MarketZGroupDataInv
         <DataTableColumnHeader column={column} title={"RM\nBranch"} />
       ),
       cell: ({ row }) => (
-        <div className="whitespace-nowrap">{row.original.rmBranch}</div>
+        <div className="max-w-[150px] whitespace-normal break-words">
+          {row.original.rmBranch}
+        </div>
       ),
     },
     {

@@ -372,6 +372,8 @@ export default function DashboardMenus() {
             return boardPermissions.tradeInsights; // show only if true
           case "customer_management":
             return boardPermissions.customerManagement; // show only if true
+          case "market-and-portfolio-insight":
+            return boardPermissions.marketAndPortfolioInsight; // show only if true
           default:
             return true;
         }

@@ -44,6 +44,23 @@ export interface MarketNegativeEquityHoldingScrip {
   lastWeekPrice: number;
 }
 
+export interface MarketNegativeEquityHoldingInvestor {
+  branchName: string;
+  investorCode: string;
+  investorName: string;
+  ledgerBalance: number;
+  rmName: string;
+  companyName: string;
+  freeQty: number;
+  lockQty: number;
+  costPrice: number;
+  costValue: number;
+  marketPrice: number;
+  marketValue: number;
+  profitLossPercentage: number;
+  profitLoss: number;
+}
+
 export interface EventTypeCount {
   id: number;
   eventType: string;
