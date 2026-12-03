@@ -101,13 +101,11 @@ export default function MarketAndTradeInsightPage() {
                 Monitoring of LBS Spot buy and fund using <LiveIndicator />
               </CardTitle>
               <p className="text-lg font-bold text-amber-200">
-                Total Client: {marketSpotInvestorDrilldown?.data?.length ?? 0}
-                {" | "}Total Company: {totalSpotInvestorCompanies}
-                {" | "}Total LBSL Fund:{" "}
+                Overall: {marketSpotInvestorDrilldown?.data?.length ?? 0} Clients
+                {" | "} {totalSpotInvestorCompanies} Companies
+                {" | "}LBSL Fund:{" "}
                 {numberToMillionsString(totalUsedExcessLbslFund)}
-              </p>
-              <p className="text-lg font-bold text-amber-200">
-                Total Spot Sell Amount:{" "}
+                {" | "}Spot Sell Amount:{" "}
                 {numberToMillionsString(totalSpotSellAmount)}
               </p>
               <a
@@ -146,9 +144,9 @@ export default function MarketAndTradeInsightPage() {
                 Monitoring of LBS Z-Group buy and fund using <LiveIndicator />
               </CardTitle>
               <p className="text-lg font-bold text-amber-200">
-                Total Client: {marketZGroupInvestorDrilldown?.data?.length ?? 0}
-                {" | "}Total Company: {totalZGroupInvestorCompanies}
-                {" | "}Total LBSL Fund:{" "}
+                Overall: {marketZGroupInvestorDrilldown?.data?.length ?? 0} Clients
+                {" | "} {totalZGroupInvestorCompanies} Companies
+                {" | "}LBSL Fund:{" "}
                 {numberToMillionsString(totalZGroupUsedExcessLbslFund)}
               </p>
               <a
@@ -185,9 +183,9 @@ export default function MarketAndTradeInsightPage() {
               Market Negative Equity Holding
             </CardTitle>
             <p className="text-lg font-bold text-amber-200">
-              Total Companies: {records.length}
-              {" | "}Total Investors:{" "}
-              {new Intl.NumberFormat("en-BD").format(totalInvestors)}
+              Overall: {new Intl.NumberFormat("en-BD").format(totalInvestors)} Clients
+              {" | "} {records.length} Companies
+              
             </p>
           </CardHeader>
           <CardContent className="mt-3">
