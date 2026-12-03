@@ -13,6 +13,10 @@ export interface MarketSpotDataInvestorDrilldown {
   fundUsingLevel: string;
   rmBranch: string;
   rmName: string;
+  spotSellQty: number;
+  spotSellAmount: number;
+  nonSpotSellQty: number;
+  nonSpotSellAmount: number;
 }
 
 export interface MarketZGroupDataInvestorDrilldown {

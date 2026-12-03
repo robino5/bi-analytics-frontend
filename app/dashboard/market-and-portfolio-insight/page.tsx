@@ -39,6 +39,11 @@ export default function MarketAndTradeInsightPage() {
       (total, investor) => total + investor.usedExcessLbslFund,
       0,
     ) ?? 0;
+  const totalSpotSellAmount =
+    marketSpotInvestorDrilldown?.data?.reduce(
+      (total, investor) => total + investor.spotSellAmount,
+      0,
+    ) ?? 0;
   const { data: marketZGroupInvestorDrilldown } = useQuery({
     queryKey: ["marketZGroupInvestorDrilldown"],
     queryFn: () =>
@@ -100,6 +105,10 @@ export default function MarketAndTradeInsightPage() {
                 {" | "}Total Company: {totalSpotInvestorCompanies}
                 {" | "}Total LBSL Fund:{" "}
                 {numberToMillionsString(totalUsedExcessLbslFund)}
+              </p>
+              <p className="text-lg font-bold text-amber-200">
+                Total Spot Sell Amount:{" "}
+                {numberToMillionsString(totalSpotSellAmount)}
               </p>
               <a
                 href={`${apiBaseUrl}/dashboards/market-spot-data-investor-drilldown-csv/`}
