@@ -16,7 +16,7 @@ import { DataTable } from "./_component/cash_code_negative_balance/cashCodeNegat
 import { cashCodeNegativeBalanceColumns } from "./_component/cash_code_negative_balance/cashCodeNegativeBalanceColumns";
 import BranchFilter from "@/components/branchFilter";
 import { useSession } from "next-auth/react";
-import { getHeaderDate } from "@/lib/utils";
+import { getHeaderDate, numberToMillionsString } from "@/lib/utils";
 import { useBranchStore } from "@/lib/stores/branchStore";
 import { useQuery } from "@tanstack/react-query";
 import { branchPerformanceAPI } from "./api";
@@ -82,6 +82,11 @@ export default function BranchPerformance() {
     queryFn: () => branchPerformanceAPI.getCashCodesNegativeBalance(branch),
   });
 
+  const totalLedgerBalance = (cashCodesNegativeBalance?.data ?? []).reduce(
+    (total, record) => total + (record.ledgerBalance ?? 0),
+    0,
+  );
+
   const isLoading =
     turnoverPending ||
     branchWiseFundPending ||
@@ -119,6 +124,10 @@ export default function BranchPerformance() {
           <CardTitle className="text-md text-lg text-white">
             Cash Codes Negative Balance
           </CardTitle>
+          <p className="text-lg font-bold text-amber-200">
+            Overall: {cashCodesNegativeBalance?.data?.length ?? 0} Clients
+            {" | "}Ledger Balance: {numberToMillionsString(totalLedgerBalance, 3)}
+          </p>
         </CardHeader>
         <CardContent className="mt-3">
           {cashCodesNegativeBalanceError ? (

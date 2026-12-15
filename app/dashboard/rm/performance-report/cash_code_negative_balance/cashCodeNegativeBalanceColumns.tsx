@@ -6,7 +6,7 @@ import { CashCodeNegativeBalance } from "@/types/rmPerformance";
 import { DataTableColumnHeader } from "./cashCodeNegativeBalanceHeader";
 
 const formatAmount = (value: number) =>
-  value.toLocaleString(undefined, { maximumFractionDigits: 4 });
+  value.toLocaleString(undefined, { maximumFractionDigits: 2 });
 
 export const cashCodeNegativeBalanceColumns: ColumnDef<CashCodeNegativeBalance>[] =
   [
@@ -15,6 +15,13 @@ export const cashCodeNegativeBalanceColumns: ColumnDef<CashCodeNegativeBalance>[
       header: ({ column }) => (
         <DataTableColumnHeader column={column} title="Branch Name" />
       ),
+    },
+    {
+      accessorKey: "rmName",
+      header: ({ column }) => (
+        <DataTableColumnHeader column={column} title="RM" />
+      ),
+      cell: ({ row }) => <div className="text-left">{row.original.rmName}</div>,
     },
     {
       accessorKey: "investorCode",
@@ -54,25 +61,20 @@ export const cashCodeNegativeBalanceColumns: ColumnDef<CashCodeNegativeBalance>[
         <DataTableColumnHeader column={column} title="Equity" />
       ),
       cell: ({ row }) => (
-        <div className="ml-4 text-right">{formatAmount(row.original.equity)}</div>
+        <div className="ml-4 text-right">
+          {formatAmount(row.original.equity)}
+        </div>
       ),
     },
     {
       accessorKey: "exposureOnAll",
       header: ({ column }) => (
-        <DataTableColumnHeader column={column} title="Exposure on All" />
+        <DataTableColumnHeader column={column} title="Exposure" />
       ),
       cell: ({ row }) => (
         <div className="ml-4 text-right">
           {formatAmount(row.original.exposureOnAll)}
         </div>
       ),
-    },
-    {
-      accessorKey: "rmName",
-      header: ({ column }) => (
-        <DataTableColumnHeader column={column} title="RM" />
-      ),
-      cell: ({ row }) => <div className="text-left">{row.original.rmName}</div>,
     },
   ];

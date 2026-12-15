@@ -84,7 +84,7 @@ export function DataTable<TData, TValue>({
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow
                 key={headerGroup.id}
-                className="bg-blue-500 hover:bg-blue-500"
+                className="bg-table-header hover:bg-table-header"
               >
                 {headerGroup.headers.map((header) => {
                   return (
