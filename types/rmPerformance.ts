@@ -58,3 +58,20 @@ export interface RMOffMarketInfo {
   offMarketIncome: number;
   year: number;
 }
+
+export interface RMOWiseExposureInfo {
+  exposure: string,
+  investors: number,
+  loanAmount: number
+}
+
+export interface CashCodeNegativeBalance {
+  branchCode: number;
+  branchName: string;
+  investorCode: string;
+  investorName: string;
+  ledgerBalance: number;
+  equity: number;
+  exposureOnAll: number;
+  rmName: string;
+}

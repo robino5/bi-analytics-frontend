@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
+import { useState } from "react";
+import { ArrowDown, ArrowUp, ArrowUpDown, X } from "lucide-react";
 import {
   Table,
   TableBody,
@@ -63,7 +63,6 @@ export default function NegativeEquityHoldingsTable({ records }: Props) {
     key: "totalQuantity",
     direction: "desc",
   });
-  const selectedDetailsRef = useRef<HTMLDivElement>(null);
   const sortedRecords = [...records].sort((first, second) => {
     const firstValue =
       sort.key === "totalQuantity"
@@ -89,22 +88,6 @@ export default function NegativeEquityHoldingsTable({ records }: Props) {
 
     return sort.direction === "asc" ? comparison : -comparison;
   });
-
-  useEffect(() => {
-    if (selectedCompanyCode === null) return;
-
-    const handlePointerDown = (event: PointerEvent) => {
-      if (
-        event.target instanceof Node &&
-        !selectedDetailsRef.current?.contains(event.target)
-      ) {
-        setSelectedCompanyCode(null);
-      }
-    };
-
-    document.addEventListener("pointerdown", handlePointerDown);
-    return () => document.removeEventListener("pointerdown", handlePointerDown);
-  }, [selectedCompanyCode]);
 
   return (
     <Table wrapperClassName="max-h-[720px] overflow-auto">
@@ -218,7 +201,17 @@ export default function NegativeEquityHoldingsTable({ records }: Props) {
                       colSpan={9}
                       className="min-w-0 max-w-full bg-muted/30"
                     >
-                      <div ref={selectedDetailsRef}>
+                      <div>
+                        <div className="mb-2 flex justify-end">
+                          <button
+                            type="button"
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-red-600 text-white transition-colors hover:bg-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
+                            onClick={() => setSelectedCompanyCode(null)}
+                            aria-label={`Close investors for ${record.companyName}`}
+                          >
+                            <X aria-hidden="true" className="h-4 w-4" />
+                          </button>
+                        </div>
                         <NegativeEquityHoldingInvestorsTable
                           companyName={record.companyName}
                           id={`investors-${record.companyCode}`}

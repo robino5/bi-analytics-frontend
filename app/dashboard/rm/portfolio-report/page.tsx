@@ -49,16 +49,17 @@ const RmPortfolioBoard = () => {
   };
   // ===========================================
   const { data: session } = useSession();
-
-  const isRM = session?.user.role.toString() === RoleType.REGIONAL_MANAGER || session?.user.role.toString() === RoleType.BRANCH_MANGAER;
-  // TODO : Need to inject BranchCode in the session object
-  const defaultBranch = isRM ? "12" : "";
-  const defaultTrader = isRM ? session.user.username : "";
+  const isRM =
+    session?.user.role.toString() === RoleType.REGIONAL_MANAGER ||
+    session?.user.role.toString() === RoleType.BRANCH_MANGAER;
+  const defaultBranch = isRM ? session?.user?.branchId : "";
+  const defaultTrader = isRM ? session?.user.username : "";
 
   const branch = useBranchStore((state) => state.branch);
   const setBranch = useBranchStore((state) => state.setBranch);
-  const trader = useTraderStore((state) => state.trader)
+  const trader = useTraderStore((state) => state.trader);
   const setTrader = useTraderStore((state) => state.setTrader);
+
   //const [traders, setTraders] = useState<ITrader[]>([]);
 
   const [fundCollections, setFundCollection] = useState<IFundCollection[]>([]);
@@ -66,21 +67,14 @@ const RmPortfolioBoard = () => {
   const [yellowClients, setYellowClients] = useState<IMarkedClient[]>([]);
   const [portfolio, setPortfolio] = useState<IPortfolioManagement[]>([]);
   const [netFundFlow, setNetFundFlow] = useState<INetFundFlow[]>([]);
-  const [nonePerformClient, setNonePerformClient] = useState<BranchWiseNonePerformClient[]>([]);
-
-  const handleBranchChange = (value: string) => {
-    setBranch(value);
-    setTrader(trader);
-  };
-  const handleTraderChange = (value: string) => {
-    setTrader(value);
-  };
+  const [nonePerformClient, setNonePerformClient] = useState<
+    BranchWiseNonePerformClient[]
+  >([]);
 
   const { data: traders } = useQuery({
     queryKey: ["traders", branch],
-    queryFn: () => portfolioReport.getTraderWithBranchId(branch)
+    queryFn: () => portfolioReport.getTraderWithBranchId(branch),
   });
-
 
   const dailyNetFundFlowOption = {
     dataKey: "tradingDate",
@@ -90,32 +84,24 @@ const RmPortfolioBoard = () => {
     barLabel: true,
   };
 
+  const traceBranchChange = async (branchId: string) => {
+    setBranch(branchId);
+    setTrader(defaultTrader);
+  };
 
-  useEffect(() => {
-    if (session?.user?.role?.toString() === RoleType.REGIONAL_MANAGER || session?.user?.role?.toString() === RoleType.BRANCH_MANGAER) {
-      setBranch(session.user.branchId);
-    }
-  }, [session, setBranch]);
-
-  useEffect(() => {
-    if (session?.user?.role?.toString() === RoleType.REGIONAL_MANAGER || session?.user?.role?.toString() === RoleType.BRANCH_MANGAER) {
-      setTrader(session.user.username);
-    }
-  }, [session, setTrader]);
+  const handleTraderChange = async (value: string) => {
+    setTrader(value);
+  };
 
   useEffect(() => {
     if (!branch || branch === "") {
-      handleBranchChange("11")
-    }
-  }, [branch, setBranch]);
-
-  useEffect(() => {
-    if (!trader || trader === "") {
-      if (traders?.data?.length) {
-        handleTraderChange(traders.data[0].traderId);
+      if (isRM) {
+        traceBranchChange(session?.user?.branchId || "");
+      } else {
+        traceBranchChange("11");
       }
     }
-  }, [trader, setTrader]);
+  }, [branch, setBranch]);
 
   useEffect(() => {
     if (branch && trader) {
@@ -128,7 +114,7 @@ const RmPortfolioBoard = () => {
                 Authorization: `Bearer ${session?.user.accessToken}`,
                 "Content-Type": "application/json",
               },
-            }
+            },
           );
           const result = (await response.json()) as IResponse<
             IFundCollection[]
@@ -139,7 +125,7 @@ const RmPortfolioBoard = () => {
         } catch (error) {
           console.error(
             `Error Happened while fetching Turnover Performance`,
-            error
+            error,
           );
         }
       };
@@ -152,7 +138,7 @@ const RmPortfolioBoard = () => {
                 Authorization: `Bearer ${session?.user.accessToken}`,
                 "Content-Type": "application/json",
               },
-            }
+            },
           );
           const result = (await response.json()) as IResponse<
             IPortfolioManagement[]
@@ -163,7 +149,7 @@ const RmPortfolioBoard = () => {
         } catch (error) {
           console.error(
             `Error Happened while fetching Turnover Performance`,
-            error
+            error,
           );
         }
       };
@@ -177,7 +163,7 @@ const RmPortfolioBoard = () => {
                 Authorization: `Bearer ${session?.user.accessToken}`,
                 "Content-Type": "application/json",
               },
-            }
+            },
           );
           const result = (await response.json()) as IResponse<IMarkedClient[]>;
           if (successResponse(result.status)) {
@@ -186,7 +172,7 @@ const RmPortfolioBoard = () => {
         } catch (error) {
           console.error(
             `Error Happened while fetching Turnover Performance`,
-            error
+            error,
           );
         }
       };
@@ -199,7 +185,7 @@ const RmPortfolioBoard = () => {
                 Authorization: `Bearer ${session?.user.accessToken}`,
                 "Content-Type": "application/json",
               },
-            }
+            },
           );
           const result = (await response.json()) as IResponse<IMarkedClient[]>;
           if (successResponse(result.status)) {
@@ -208,7 +194,7 @@ const RmPortfolioBoard = () => {
         } catch (error) {
           console.error(
             `Error Happened while fetching Turnover Performance`,
-            error
+            error,
           );
         }
       };
@@ -221,7 +207,7 @@ const RmPortfolioBoard = () => {
                 Authorization: `Bearer ${session?.user.accessToken}`,
                 "Content-Type": "application/json",
               },
-            }
+            },
           );
           const result = (await response.json()) as IResponse<INetFundFlow[]>;
           if (successResponse(result.status)) {
@@ -230,7 +216,7 @@ const RmPortfolioBoard = () => {
         } catch (error) {
           console.error(
             `Error Happened while fetching Turnover Performance`,
-            error
+            error,
           );
         }
       };
@@ -243,16 +229,18 @@ const RmPortfolioBoard = () => {
                 Authorization: `Bearer ${session?.user.accessToken}`,
                 "Content-Type": "application/json",
               },
-            }
+            },
           );
-          const result = (await response.json()) as IResponse<BranchWiseNonePerformClient[]>;
+          const result = (await response.json()) as IResponse<
+            BranchWiseNonePerformClient[]
+          >;
           if (successResponse(result.status)) {
             setNonePerformClient(result.data);
           }
         } catch (error) {
           console.error(
             `Error Happened while fetching Turnover Performance`,
-            error
+            error,
           );
         }
       };
@@ -261,15 +249,14 @@ const RmPortfolioBoard = () => {
       fetchYellowClients();
       fetchPortfolio();
       fetchINetFundFlow();
-      fetchNonePerformingClient()
+      fetchNonePerformingClient();
     }
   }, [trader]);
-
 
   return (
     <div className="mx-4">
       <PageHeader name="RM Portfolio Report">
-        <BranchFilter onChange={handleBranchChange} currentBranch={branch} />
+        <BranchFilter onChange={traceBranchChange} currentBranch={branch} />
         <TraderFilter
           traders={traders?.data || []}
           currentTrader={trader}
@@ -312,7 +299,9 @@ const RmPortfolioBoard = () => {
           <TabsContent value="red">
             <Card className="bg-[#033e4a]">
               <CardHeader className="bg-gradient-to-r from-teal-900 via-teal-600 to-teal-800 p-2 rounded-tl-lg rounded-tr-lg">
-                <CardTitle className="text-white text-md text-lg">Red Clients</CardTitle>
+                <CardTitle className="text-white text-md text-lg">
+                  Red Clients
+                </CardTitle>
                 {/* <CardDescription className="text-white">
                   red clients details
                 </CardDescription> */}
@@ -326,13 +315,18 @@ const RmPortfolioBoard = () => {
           <TabsContent value="yellow">
             <Card className="bg-[#033e4a]">
               <CardHeader className="bg-gradient-to-r from-teal-900 via-teal-600 to-teal-800 p-2 rounded-tl-lg rounded-tr-lg">
-                <CardTitle className="text-white text-md text-lg">Yellow Clients</CardTitle>
+                <CardTitle className="text-white text-md text-lg">
+                  Yellow Clients
+                </CardTitle>
                 {/* <CardDescription className="text-white">
                   yellow clients details
                 </CardDescription> */}
               </CardHeader>
               <CardContent className="space-y-2 overflow-y-auto max-h-[250px] mt-3">
-                <MarkedTraderDataTable records={yellowClients} clientType="yellow" />
+                <MarkedTraderDataTable
+                  records={yellowClients}
+                  clientType="yellow"
+                />
               </CardContent>
               <CardFooter></CardFooter>
             </Card>

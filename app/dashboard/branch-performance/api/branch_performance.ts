@@ -10,7 +10,7 @@ import {
   ITurnoverStatus,
 } from "@/types/branchPerformance";
 import { ITargetGenerated } from "@/types/dailyTurnoverPerformance";
-import { RMAuctionInfo, RMOffMarketInfo } from "@/types/rmPerformance";
+import { CashCodeNegativeBalance, RMAuctionInfo, RMOffMarketInfo } from "@/types/rmPerformance";
 
 class BranchPerformanceAPI extends Common {
   constructor(private http: HttpAuthService) {
@@ -111,6 +111,18 @@ class BranchPerformanceAPI extends Common {
     return this.http.get<IResponse<RMOffMarketInfo[]>>(
       "dashboards/rm-wise-off-market/",
     );
+  }
+
+  getCashCodesNegativeBalance(branch: string) {
+    if (branch) {
+      return this.http.get<IResponse<CashCodeNegativeBalance[]>>(
+        `dashboards/rm/cash-codes-negative-balance/?branch=${branch}`,
+      );
+    } else {
+      return this.http.get<IResponse<CashCodeNegativeBalance[]>>(
+        "dashboards/rm/cash-codes-negative-balance/",
+      );
+    }
   }
 }
 

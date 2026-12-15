@@ -11,6 +11,9 @@ import {
   RMAuctionDataColumns,
   RMOffMarketDataColumns,
 } from "./_component/offmarket_auctionmarket/columns";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { DataTable } from "./_component/cash_code_negative_balance/cashCodeNegativeBalanceDataTable";
+import { cashCodeNegativeBalanceColumns } from "./_component/cash_code_negative_balance/cashCodeNegativeBalanceColumns";
 import BranchFilter from "@/components/branchFilter";
 import { useSession } from "next-auth/react";
 import { getHeaderDate } from "@/lib/utils";
@@ -59,15 +62,25 @@ export default function BranchPerformance() {
   const { data: rmWiseAuctionMarket, isPending: rmWiseAuctionMarketPending } =
     useQuery({
       queryKey: ["rmWiseAuctionMarket", branch, yearAuctionMarket],
-      queryFn: () => branchPerformanceAPI.getRMWiseAuctionMarket(branch, yearAuctionMarket),
+      queryFn: () =>
+        branchPerformanceAPI.getRMWiseAuctionMarket(branch, yearAuctionMarket),
     });
 
   const { data: rmWiseOffMarket, isPending: rmWiseOffMarketPending } = useQuery(
     {
       queryKey: ["rmWiseOffMarket", branch, yearOffMarket],
-      queryFn: () => branchPerformanceAPI.getRMWiseOffMarket(branch, yearOffMarket),
+      queryFn: () =>
+        branchPerformanceAPI.getRMWiseOffMarket(branch, yearOffMarket),
     },
   );
+  const {
+    data: cashCodesNegativeBalance,
+    isPending: cashCodesNegativeBalancePending,
+    error: cashCodesNegativeBalanceError,
+  } = useQuery({
+    queryKey: ["cashCodesNegativeBalance", branch],
+    queryFn: () => branchPerformanceAPI.getCashCodesNegativeBalance(branch),
+  });
 
   const isLoading =
     turnoverPending ||
@@ -101,6 +114,25 @@ export default function BranchPerformance() {
       <PageHeader name={`Branch Performance (${headerDate ?? ""})`}>
         <BranchFilter onChange={handleBranchChange} currentBranch={branch} />
       </PageHeader>
+      <Card className="col-span-1 overflow-auto bg-[#033e4a] xl:col-span-6 mb-2">
+        <CardHeader className="rounded-tl-lg rounded-tr-lg bg-gradient-to-r from-teal-900 via-teal-600 to-teal-800 p-2">
+          <CardTitle className="text-md text-lg text-white">
+            Cash Codes Negative Balance
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="mt-3">
+          {cashCodesNegativeBalanceError ? (
+            <p role="alert" className="text-sm text-red-600">
+              {cashCodesNegativeBalanceError?.message || "An error occurred"}
+            </p>
+          ) : (
+            <DataTable
+              data={cashCodesNegativeBalance?.data || []}
+              columns={cashCodeNegativeBalanceColumns}
+            />
+          )}
+        </CardContent>
+      </Card>
       <div className="grid grid-cols-1 gap-3 mt-2 lg:grid-cols-4">
         {/* RM Wise Auction Market Data Table */}
         {/* <ActonAndOffMarketDataTale
