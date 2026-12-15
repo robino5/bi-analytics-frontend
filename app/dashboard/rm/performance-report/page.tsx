@@ -17,10 +17,20 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { successResponse } from "@/lib/utils";
-import { IClientDetail, InvestorLiveTradeInfo, ITurnoverPerformance, RMAuctionInfo, RMOffMarketInfo } from "@/types/rmPerformance";
+import {
+  IClientDetail,
+  InvestorLiveTradeInfo,
+  ITurnoverPerformance,
+  RMAuctionInfo,
+  RMOffMarketInfo,
+  RMOWiseExposureInfo,
+} from "@/types/rmPerformance";
 import { IResponse } from "@/types/utils";
 import { RoleType } from "@/app/schemas";
-import { InvestorLiveTopBuySaleInfo, TraderPerformance } from "../../business-and-trade-management/types";
+import {
+  InvestorLiveTopBuySaleInfo,
+  TraderPerformance,
+} from "../../business-and-trade-management/types";
 import { investorLiveBuySaleClientsColumns } from "./investor_live_top_buya_sale/_investorLiveBuySaleTableColumns";
 import { DataTable as InvestorLiveBuySaleDatatable } from "./investor_live_top_buya_sale/_investorLiveBuySaleTable";
 import { useBranchStore } from "@/lib/stores/branchStore";
@@ -29,80 +39,80 @@ import { useQuery } from "@tanstack/react-query";
 import { performanceReport } from "./api";
 import { RMPerformance } from "./_rmPerformanceSumm";
 import LiveIndicator from "@/components/ui/live-indicator";
+import ExposureControllingDataTable from "./_exposure_controlling_datatable";
+import CashCodesNegativeBalanceTable from "./_cashCodesNegativeBalanceTable";
 
 const RmPerformanceBoard = () => {
   const { data: session } = useSession();
-  const isRM = session?.user.role.toString() === RoleType.REGIONAL_MANAGER || session?.user.role.toString() === RoleType.BRANCH_MANGAER;
-  const defaultBranch = isRM ? "12" : "";
-  const defaultTrader = isRM ? session.user.username : "";
+  const isRM =
+    session?.user.role.toString() === RoleType.REGIONAL_MANAGER ||
+    session?.user.role.toString() === RoleType.BRANCH_MANGAER;
+  const defaultBranch = isRM ? session?.user?.branchId : "";
+  const defaultTrader = isRM ? session?.user.username : "";
   const branch = useBranchStore((state) => state.branch);
   const setBranch = useBranchStore((state) => state.setBranch);
-  const trader = useTraderStore((state) => state.trader)
+  const trader = useTraderStore((state) => state.trader);
   const setTrader = useTraderStore((state) => state.setTrader);
-  //const [traders, setTraders] = useState<ITrader[]>([]);
   const [turnoverPerformance, setTurnoverPerformance] = useState<
     ITurnoverPerformance[]
   >([]);
   const [clients, setClients] = useState<IClientDetail[]>([]);
-  const [investorLiveTrade, setInvestorLiveTrade] = useState<InvestorLiveTradeInfo[]>([]);
-  const [investorTopSaleData, setInvestorTopSaleData] = useState<
-    InvestorLiveTopBuySaleInfo[]
-  >();
+  const [investorLiveTrade, setInvestorLiveTrade] = useState<
+    InvestorLiveTradeInfo[]
+  >([]);
+  const [investorTopSaleData, setInvestorTopSaleData] =
+    useState<InvestorLiveTopBuySaleInfo[]>();
 
-  const [investorTopBuyData, setInvestorTopBuyData] = useState<
-    InvestorLiveTopBuySaleInfo[]
-  >();
-  const [rmPerformaceSumm, setRMPerformanceSumm] = useState<
-    TraderPerformance[]
-  >();
-  const [rmAuctionMarket, setRMAuctionMarket] = useState<
-    RMAuctionInfo[]
-  >();
-  const [rmOffMarket, setRMOffMarket] = useState<
-    RMOffMarketInfo[]
-  >();
-  const handleBranchChange = async (branchId: string) => {
+  const [investorTopBuyData, setInvestorTopBuyData] =
+    useState<InvestorLiveTopBuySaleInfo[]>();
+  const [rmPerformaceSumm, setRMPerformanceSumm] =
+    useState<TraderPerformance[]>();
+  const [rmAuctionMarket, setRMAuctionMarket] = useState<RMAuctionInfo[]>();
+  const [rmOffMarket, setRMOffMarket] = useState<RMOffMarketInfo[]>();
+  const [rmOWiseExposure, setRMOWiseExposure] =
+    useState<RMOWiseExposureInfo[]>();
+
+  const { data: traders } = useQuery({
+    queryKey: ["traders", branch],
+    queryFn: () => performanceReport.getTraderWithBranchId(branch),
+  });
+
+  const traceBranchChange = async (branchId: string) => {
     setBranch(branchId);
-    setTrader(trader);
+    setTrader(defaultTrader);
   };
 
   const handleTraderChange = async (value: string) => {
     setTrader(value);
   };
 
-  const { data: traders } = useQuery({
-    queryKey: ["traders", branch],
-    queryFn: () => performanceReport.getTraderWithBranchId(branch)
-  });
-
   useEffect(() => {
-    if (session?.user?.role?.toString() === RoleType.REGIONAL_MANAGER || session?.user?.role?.toString() === RoleType.BRANCH_MANGAER) {
+    if (
+      session?.user?.role?.toString() === RoleType.REGIONAL_MANAGER ||
+      session?.user?.role?.toString() === RoleType.BRANCH_MANGAER
+    ) {
       setBranch(session.user.branchId);
     }
   }, [session, setBranch]);
 
   useEffect(() => {
-    if (session?.user?.role?.toString() === RoleType.REGIONAL_MANAGER || session?.user?.role?.toString() === RoleType.BRANCH_MANGAER) {
+    if (
+      session?.user?.role?.toString() === RoleType.REGIONAL_MANAGER ||
+      session?.user?.role?.toString() === RoleType.BRANCH_MANGAER
+    ) {
       setTrader(session.user.username);
     }
   }, [session, setTrader]);
 
-
   useEffect(() => {
     if (!branch || branch === "") {
-      handleBranchChange('11')
-    }
-  }, [branch, setBranch]);
-
-
-  useEffect(() => {
-    if (!trader || trader === "") {
-      if (traders?.data?.length) {
-        handleTraderChange(traders.data[0].traderId);
+      if (isRM) {
+        traceBranchChange(session?.user?.branchId || "");
+      } else {
+        traceBranchChange("11");
       }
     }
-  }, [trader, setTrader, traders]);
-
+  }, [branch, setBranch]);
 
   useEffect(() => {
     if (branch && trader) {
@@ -115,7 +125,7 @@ const RmPerformanceBoard = () => {
                 Authorization: `Bearer ${session?.user.accessToken}`,
                 "Content-Type": "application/json",
               },
-            }
+            },
           );
           const result = (await response.json()) as IResponse<
             ITurnoverPerformance[]
@@ -126,7 +136,7 @@ const RmPerformanceBoard = () => {
         } catch (error) {
           console.error(
             `Error Happened while fetching Turnover Performance`,
-            error
+            error,
           );
         }
       };
@@ -140,7 +150,7 @@ const RmPerformanceBoard = () => {
                 Authorization: `Bearer ${session?.user.accessToken}`,
                 "Content-Type": "application/json",
               },
-            }
+            },
           );
           const result = (await response.json()) as IResponse<IClientDetail[]>;
           if (successResponse(result.status)) {
@@ -149,7 +159,7 @@ const RmPerformanceBoard = () => {
         } catch (error) {
           console.error(
             `Error Happened while fetching Turnover Performance`,
-            error
+            error,
           );
         }
       };
@@ -163,16 +173,18 @@ const RmPerformanceBoard = () => {
                 Authorization: `Bearer ${session?.user.accessToken}`,
                 "Content-Type": "application/json",
               },
-            }
+            },
           );
-          const result = (await response.json()) as IResponse<InvestorLiveTradeInfo[]>;
+          const result = (await response.json()) as IResponse<
+            InvestorLiveTradeInfo[]
+          >;
           if (successResponse(result.status)) {
             setInvestorLiveTrade(result.data);
           }
         } catch (error) {
           console.error(
             `Error Happened while fetching Turnover Performance`,
-            error
+            error,
           );
         }
       };
@@ -186,7 +198,7 @@ const RmPerformanceBoard = () => {
                 Authorization: `Bearer ${session?.user.accessToken}`,
                 "Content-Type": "application/json",
               },
-            }
+            },
           );
           const result = (await response.json()) as IResponse<
             InvestorLiveTopBuySaleInfo[]
@@ -195,11 +207,8 @@ const RmPerformanceBoard = () => {
             setInvestorTopSaleData(result.data);
           }
         } catch (error) {
-          console.log(error)
-          console.error(
-            `Error Happened while ecrm Data`,
-            error
-          );
+          console.log(error);
+          console.error(`Error Happened while ecrm Data`, error);
         }
       };
 
@@ -213,7 +222,7 @@ const RmPerformanceBoard = () => {
                 Authorization: `Bearer ${session?.user.accessToken}`,
                 "Content-Type": "application/json",
               },
-            }
+            },
           );
           const result = (await response.json()) as IResponse<
             InvestorLiveTopBuySaleInfo[]
@@ -222,11 +231,8 @@ const RmPerformanceBoard = () => {
             setInvestorTopBuyData(result.data);
           }
         } catch (error) {
-          console.log(error)
-          console.error(
-            `Error Happened while ecrm Data`,
-            error
-          );
+          console.log(error);
+          console.error(`Error Happened while ecrm Data`, error);
         }
       };
 
@@ -240,18 +246,17 @@ const RmPerformanceBoard = () => {
                 Authorization: `Bearer ${session?.user.accessToken}`,
                 "Content-Type": "application/json",
               },
-            }
+            },
           );
-          const result = (await response.json()) as IResponse<TraderPerformance[]>;
+          const result = (await response.json()) as IResponse<
+            TraderPerformance[]
+          >;
           if (successResponse(result.status)) {
             setRMPerformanceSumm(result.data);
           }
         } catch (error) {
-          console.log(error)
-          console.error(
-            `Error Happened while ecrm Data`,
-            error
-          );
+          console.log(error);
+          console.error(`Error Happened while ecrm Data`, error);
         }
       };
       // RM Auction Market Data
@@ -264,18 +269,15 @@ const RmPerformanceBoard = () => {
                 Authorization: `Bearer ${session?.user.accessToken}`,
                 "Content-Type": "application/json",
               },
-            }
+            },
           );
           const result = (await response.json()) as IResponse<RMAuctionInfo[]>;
           if (successResponse(result.status)) {
             setRMAuctionMarket(result.data);
           }
         } catch (error) {
-          console.log(error)
-          console.error(
-            `Error Happened while auction Data`,
-            error
-          );
+          console.log(error);
+          console.error(`Error Happened while auction Data`, error);
         }
       };
       // RM Off Market Data
@@ -288,18 +290,40 @@ const RmPerformanceBoard = () => {
                 Authorization: `Bearer ${session?.user.accessToken}`,
                 "Content-Type": "application/json",
               },
-            }
+            },
           );
-          const result = (await response.json()) as IResponse<RMOffMarketInfo[]>;
+          const result = (await response.json()) as IResponse<
+            RMOffMarketInfo[]
+          >;
           if (successResponse(result.status)) {
             setRMOffMarket(result.data);
           }
         } catch (error) {
-          console.log(error)
-          console.error(
-            `Error Happened while off market Data`,
-            error
+          console.log(error);
+          console.error(`Error Happened while off market Data`, error);
+        }
+      };
+      // RM Off Market Data
+      const fetchRMOWiseExposure = async () => {
+        try {
+          const response = await fetch(
+            `${process.env.NEXT_PUBLIC_V1_APIURL}/dashboards/exposure-list/rm-wise/?rm_id=${trader}`,
+            {
+              headers: {
+                Authorization: `Bearer ${session?.user.accessToken}`,
+                "Content-Type": "application/json",
+              },
+            },
           );
+          const result = (await response.json()) as IResponse<
+            RMOWiseExposureInfo[]
+          >;
+          if (successResponse(result.status)) {
+            setRMOWiseExposure(result.data);
+          }
+        } catch (error) {
+          console.log(error);
+          console.error(`Error Happened while off market Data`, error);
         }
       };
       fetchRMPerformanceData();
@@ -310,12 +334,13 @@ const RmPerformanceBoard = () => {
       fetchTopInvestorBuyData();
       fetchRMAuctionMarketData();
       fetchRMOffMarketData();
+      fetchRMOWiseExposure();
     }
   }, [trader]);
   return (
     <div className="mx-4">
       <PageHeader name="RM Performance Report">
-        <BranchFilter onChange={handleBranchChange} currentBranch={branch} />
+        <BranchFilter onChange={traceBranchChange} currentBranch={branch} />
         <TraderFilter
           traders={traders?.data || []}
           currentTrader={trader}
@@ -329,8 +354,19 @@ const RmPerformanceBoard = () => {
         ) : null}
         {/* Client Details */}
         {rmPerformaceSumm && rmAuctionMarket && rmOffMarket ? (
-          <RMPerformance data={rmPerformaceSumm?.[0] || {}} auctionData={rmAuctionMarket} offMarketData={rmOffMarket} />
+          <RMPerformance
+            data={rmPerformaceSumm?.[0] || {}}
+            auctionData={rmAuctionMarket}
+            offMarketData={rmOffMarket}
+          />
         ) : null}
+        <CashCodesNegativeBalanceTable branch={branch} trader={trader} />
+        <ExposureControllingDataTable
+          className="col-span-3"
+          records={rmOWiseExposure || []}
+          branch={branch}
+          rmId={trader}
+        />
 
         {/* {investorTopBuyData ? (
           <Card className="col-span-12 md:col-span-3 shadow-xl bg-[#033e4a]">
