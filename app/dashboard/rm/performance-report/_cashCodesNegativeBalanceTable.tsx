@@ -8,7 +8,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { successResponse } from "@/lib/utils";
+import { numberToMillionsString, successResponse } from "@/lib/utils";
 import { IResponse } from "@/types/utils";
 import { CashCodeNegativeBalance } from "@/types/rmPerformance";
 import { DataTable } from "./cash_code_negative_balance/cashCodeNegativeBalanceDataTable";
@@ -74,12 +74,21 @@ export default function CashCodesNegativeBalanceTable({
     return () => controller.abort();
   }, [branch, trader, session?.user.accessToken]);
 
+  const totalLedgerBalance = records.reduce(
+    (total, record) => total + (record.ledgerBalance ?? 0),
+    0,
+  );
+
   return (
     <Card className="col-span-1 overflow-auto bg-[#033e4a] xl:col-span-6">
       <CardHeader className="rounded-tl-lg rounded-tr-lg bg-gradient-to-r from-teal-900 via-teal-600 to-teal-800 p-2">
         <CardTitle className="text-md text-lg text-white">
           Cash Codes Negative Balance
         </CardTitle>
+        <p className="text-lg font-bold text-amber-200">
+          Overall: {records.length} Clients
+          {" | "}Ledger Balance: {numberToMillionsString(totalLedgerBalance, 3)}
+        </p>
       </CardHeader>
       <CardContent className="mt-3">
         {error ? (

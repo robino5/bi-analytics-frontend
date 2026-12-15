@@ -17,6 +17,13 @@ export const cashCodeNegativeBalanceColumns: ColumnDef<CashCodeNegativeBalance>[
       ),
     },
     {
+      accessorKey: "rmName",
+      header: ({ column }) => (
+        <DataTableColumnHeader column={column} title="RM" />
+      ),
+      cell: ({ row }) => <div className="text-left">{row.original.rmName}</div>,
+    },
+    {
       accessorKey: "investorCode",
       header: ({ column }) => (
         <DataTableColumnHeader column={column} title="Investor Code" />
@@ -54,25 +61,20 @@ export const cashCodeNegativeBalanceColumns: ColumnDef<CashCodeNegativeBalance>[
         <DataTableColumnHeader column={column} title="Equity" />
       ),
       cell: ({ row }) => (
-        <div className="ml-4 text-right">{formatAmount(row.original.equity)}</div>
+        <div className="ml-4 text-right">
+          {formatAmount(row.original.equity)}
+        </div>
       ),
     },
     {
       accessorKey: "exposureOnAll",
       header: ({ column }) => (
-        <DataTableColumnHeader column={column} title="Exposure on All" />
+        <DataTableColumnHeader column={column} title="Exposure" />
       ),
       cell: ({ row }) => (
         <div className="ml-4 text-right">
           {formatAmount(row.original.exposureOnAll)}
         </div>
       ),
-    },
-    {
-      accessorKey: "rmName",
-      header: ({ column }) => (
-        <DataTableColumnHeader column={column} title="RM" />
-      ),
-      cell: ({ row }) => <div className="text-left">{row.original.rmName}</div>,
     },
   ];
