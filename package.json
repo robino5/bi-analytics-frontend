@@ -36,6 +36,7 @@
     "cmdk": "^0.2.1",
     "date-fns": "^3.6.0",
     "echarts": "^5.5.1",
+    "exceljs": "^4.4.0",
     "file-saver": "^2.0.5",
     "html2canvas": "^1.4.1",
     "lucide-react": "^0.331.0",

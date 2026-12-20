@@ -7,6 +7,7 @@ import {
   EventTypeCount,
   MarketNegativeEquityHoldingInvestor,
   MarketNegativeEquityHoldingScrip,
+  MarketScripNettingRisk,
   MarketSpotDataInvestorDrilldown,
   MarketZGroupDataInvestorDrilldown,
 } from "../types";
@@ -27,6 +28,13 @@ class MarketAndTradeInsightAPI extends Common {
   getMarketZGroupDataInvestorDrilldown() {
     return this.http.get<IResponse<MarketZGroupDataInvestorDrilldown[]>>(
       "dashboards/market-zgroup-data-investor-drilldown/",
+    );
+  }
+
+  getMarketScripNettingRisk(signal?: AbortSignal) {
+    return this.http.get<IResponse<MarketScripNettingRisk[]>>(
+      "dashboards/market-scrip-netting-risk-analysis/",
+      { signal },
     );
   }
 

@@ -70,6 +70,7 @@ export interface CashCodeNegativeBalance {
   branchName: string;
   investorCode: string;
   investorName: string;
+  lastTradingDay?: string | null;
   ledgerBalance: number;
   equity: number;
   exposureOnAll: number;

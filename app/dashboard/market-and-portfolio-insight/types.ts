@@ -36,6 +36,21 @@ export interface MarketZGroupDataInvestorDrilldown {
   rmName: string;
 }
 
+export interface MarketScripNettingRisk {
+  BranchCode: number;
+  branchName: string;
+  investorCode: string;
+  investorName: string;
+  buyAmount: number;
+  saleAmount: number;
+  buySaleNetAmount: number;
+  saleBuyNetAmount: number;
+  traderName: string;
+  accType: string;
+  openingBal: number;
+  incrementOfLoan: number;
+}
+
 export interface MarketNegativeEquityHoldingScrip {
   companyName: string;
   companyCode: string;

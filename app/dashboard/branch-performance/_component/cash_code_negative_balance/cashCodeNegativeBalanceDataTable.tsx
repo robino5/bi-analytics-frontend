@@ -15,6 +15,7 @@ import {
   getSortedRowModel,
   useReactTable,
 } from "@tanstack/react-table";
+import { CashCodeNegativeBalance } from "@/types/rmPerformance";
 
 import {
   Table,
@@ -28,15 +29,17 @@ import {
 import { DataTablePagination } from "./cashCodeNegativeBalancePagination";
 import { DataTableToolbar } from "./cashCodeNegativeBalanceToolbar";
 
-interface DataTableProps<TData, TValue> {
-  columns: ColumnDef<TData, TValue>[];
-  data: TData[];
+interface DataTableProps {
+  columns: ColumnDef<CashCodeNegativeBalance>[];
+  data: CashCodeNegativeBalance[];
+  onFilteredDataChange: (_records: CashCodeNegativeBalance[]) => void;
 }
 
-export function DataTable<TData, TValue>({
+export function DataTable({
   columns,
   data,
-}: DataTableProps<TData, TValue>) {
+  onFilteredDataChange,
+}: DataTableProps) {
   const [rowSelection, setRowSelection] = React.useState({});
   const [columnVisibility, setColumnVisibility] =
     React.useState<VisibilityState>({});
@@ -74,6 +77,12 @@ export function DataTable<TData, TValue>({
     getFacetedRowModel: getFacetedRowModel(),
     getFacetedUniqueValues: getFacetedUniqueValues(),
   });
+
+  const filteredRows = table.getFilteredRowModel().rows;
+
+  React.useEffect(() => {
+    onFilteredDataChange(filteredRows.map((row) => row.original));
+  }, [filteredRows, onFilteredDataChange]);
 
   return (
     <div className="space-y-4">
