@@ -44,7 +44,7 @@ export function DataTableColumnHeader<TData, TValue>({
           <Button
             variant="ghost"
             size="sm"
-            className="w-full text-md font-bold transition-colors hover:bg-blue-500 hover:text-slate-950"
+            className="w-full text-md font-bold hover:bg-table-header hover:text-slate-950"
           >
             {title}
             {column.getIsSorted() === "desc" ? (

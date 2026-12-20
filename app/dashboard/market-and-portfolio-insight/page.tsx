@@ -11,6 +11,7 @@ import { Download } from "lucide-react";
 import { numberToMillionsString } from "@/lib/utils";
 import NoDataFound from "@/components/NoDataFound";
 import { MarketZGroupInvestorDrilldownDataTable } from "./_components/market_z_group_investor_drilldown/_marketZGroupInvestorDrilldownTable";
+import { MarketScripNettingRiskDataTable } from "./_components/market_scrip_netting_risk/_marketScripNettingRiskTable";
 import { MarketSpotInvestorDrilldownDataTable } from "./_components/market_spot_investor_drilldown/_marketSpotInvestorDrilldownTable";
 import config from "@/config";
 
@@ -34,6 +35,20 @@ export default function MarketAndTradeInsightPage() {
     queryFn: () =>
       marketAndTradeInsightAPI.getMarketSpotDataInvestorDrilldown(),
   });
+  const {
+    data: marketScripNettingRisk,
+    isLoading: marketScripNettingRiskLoading,
+    isError: marketScripNettingRiskError,
+  } = useQuery({
+    queryKey: ["marketScripNettingRisk"],
+    queryFn: ({ signal }) =>
+      marketAndTradeInsightAPI.getMarketScripNettingRisk(signal),
+  });
+  const totalIncrementOfLoan =
+    marketScripNettingRisk?.data?.reduce(
+      (total, investor) => total + investor.incrementOfLoan,
+      0,
+    ) ?? 0;
   const totalUsedExcessLbslFund =
     marketSpotInvestorDrilldown?.data?.reduce(
       (total, investor) => total + investor.usedExcessLbslFund,
@@ -177,6 +192,37 @@ export default function MarketAndTradeInsightPage() {
             className="col-span-12 mb-2 mt-2 shadow-xl"
           />
         )}
+        <Card className="col-span-12 mb-2 mt-2 w-full min-w-0 max-w-full overflow-hidden bg-[#033e4a] shadow-xl">
+          <CardHeader className="bg-gradient-to-r from-teal-900 via-teal-600 to-teal-800 p-2 rounded-tl-lg rounded-tr-lg">
+            <CardTitle className="flex items-center gap-2 text-white text-lg">
+              Scrip Netting Risk <LiveIndicator />
+            </CardTitle>
+            <p className="text-lg font-bold text-amber-200">
+              Overall: {marketScripNettingRisk?.data?.length ?? 0} Investors
+              {" | "}LBSL Fund:{" "}
+              {numberToMillionsString(totalIncrementOfLoan)}
+            </p>
+          </CardHeader>
+          <CardContent className="mt-3 w-full min-w-0 max-w-full overflow-hidden">
+            {marketScripNettingRiskError ? (
+              <p role="alert" className="text-sm text-red-600">
+                Unable to load scrip netting risk data.
+              </p>
+            ) : marketScripNettingRiskLoading ? (
+              <p className="py-6 text-center text-white">
+                Loading scrip netting risk data...
+              </p>
+            ) : marketScripNettingRisk?.data?.length ? (
+              <MarketScripNettingRiskDataTable
+                data={marketScripNettingRisk.data}
+              />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center py-6 text-center text-white">
+                No Data Found
+              </div>
+            )}
+          </CardContent>
+        </Card>
         <Card className="col-span-12 md:col-span-12 shadow-xl bg-[#033e4a]">
           <CardHeader className="bg-gradient-to-r from-teal-900 via-teal-600 to-teal-800 p-2 rounded-tl-lg rounded-tr-lg">
             <CardTitle className="text-white text-md text-lg flex items-center gap-2">

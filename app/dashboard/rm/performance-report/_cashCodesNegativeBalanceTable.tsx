@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useSession } from "next-auth/react";
 import {
   Card,
@@ -74,7 +74,28 @@ export default function CashCodesNegativeBalanceTable({
     return () => controller.abort();
   }, [branch, trader, session?.user.accessToken]);
 
-  const totalLedgerBalance = records.reduce(
+  const visibleRecords = useMemo(
+    () =>
+      records.filter(
+        (record) => Number(record.ledgerBalance.toFixed(2)) !== 0,
+      ),
+    [records],
+  );
+  const [filteredRecords, setFilteredRecords] = useState<{
+    source: CashCodeNegativeBalance[];
+    records: CashCodeNegativeBalance[];
+  } | null>(null);
+  const handleFilteredDataChange = useCallback(
+    (filtered: CashCodeNegativeBalance[]) => {
+      setFilteredRecords({ source: visibleRecords, records: filtered });
+    },
+    [visibleRecords],
+  );
+  const summaryRecords =
+    filteredRecords?.source === visibleRecords
+      ? filteredRecords.records
+      : visibleRecords;
+  const totalLedgerBalance = summaryRecords.reduce(
     (total, record) => total + (record.ledgerBalance ?? 0),
     0,
   );
@@ -86,7 +107,7 @@ export default function CashCodesNegativeBalanceTable({
           Cash Codes Negative Balance
         </CardTitle>
         <p className="text-lg font-bold text-amber-200">
-          Overall: {records.length} Clients
+          Overall: {summaryRecords.length} Clients
           {" | "}Ledger Balance: {numberToMillionsString(totalLedgerBalance, 3)}
         </p>
       </CardHeader>
@@ -97,8 +118,9 @@ export default function CashCodesNegativeBalanceTable({
           </p>
         ) : (
           <DataTable
-            data={records}
+            data={visibleRecords}
             columns={cashCodeNegativeBalanceColumns}
+            onFilteredDataChange={handleFilteredDataChange}
           />
         )}
       </CardContent>

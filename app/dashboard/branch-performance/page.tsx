@@ -21,7 +21,8 @@ import { useBranchStore } from "@/lib/stores/branchStore";
 import { useQuery } from "@tanstack/react-query";
 import { branchPerformanceAPI } from "./api";
 import LoadingButton from "@/components/loading";
-import { useState } from "react";
+import { useCallback, useMemo, useState } from "react";
+import { CashCodeNegativeBalance } from "@/types/rmPerformance";
 
 export default function BranchPerformance() {
   const { data: session } = useSession();
@@ -82,7 +83,25 @@ export default function BranchPerformance() {
     queryFn: () => branchPerformanceAPI.getCashCodesNegativeBalance(branch),
   });
 
-  const totalLedgerBalance = (cashCodesNegativeBalance?.data ?? []).reduce(
+  const cashCodesNegativeBalanceRecords = useMemo(
+    () => cashCodesNegativeBalance?.data ?? [],
+    [cashCodesNegativeBalance?.data],
+  );
+  const [filteredCashCodesRecords, setFilteredCashCodesRecords] = useState<{
+    source: CashCodeNegativeBalance[];
+    records: CashCodeNegativeBalance[];
+  } | null>(null);
+  const handleFilteredCashCodesChange = useCallback(
+    (records: CashCodeNegativeBalance[]) => {
+      setFilteredCashCodesRecords({ source: cashCodesNegativeBalanceRecords, records });
+    },
+    [cashCodesNegativeBalanceRecords],
+  );
+  const summaryRecords =
+    filteredCashCodesRecords?.source === cashCodesNegativeBalanceRecords
+      ? filteredCashCodesRecords.records
+      : cashCodesNegativeBalanceRecords;
+  const totalLedgerBalance = summaryRecords.reduce(
     (total, record) => total + (record.ledgerBalance ?? 0),
     0,
   );
@@ -125,8 +144,8 @@ export default function BranchPerformance() {
             Cash Codes Negative Balance
           </CardTitle>
           <p className="text-lg font-bold text-amber-200">
-            Overall: {cashCodesNegativeBalance?.data?.length ?? 0} Clients
-            {" | "}Ledger Balance: {numberToMillionsString(totalLedgerBalance, 3)}
+            Overall: {summaryRecords.length} Clients
+            {" | "}Ledger Balance: {numberToMillionsString(totalLedgerBalance, 2)}
           </p>
         </CardHeader>
         <CardContent className="mt-3">
@@ -136,8 +155,9 @@ export default function BranchPerformance() {
             </p>
           ) : (
             <DataTable
-              data={cashCodesNegativeBalance?.data || []}
+              data={cashCodesNegativeBalanceRecords}
               columns={cashCodeNegativeBalanceColumns}
+              onFilteredDataChange={handleFilteredCashCodesChange}
             />
           )}
         </CardContent>
