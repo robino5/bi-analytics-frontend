@@ -49,6 +49,21 @@ export interface MarketScripNettingRisk {
   accType: string;
   openingBal: number;
   incrementOfLoan: number;
+  totalCompany: number;
+}
+
+export interface MarketSnDrilldownPlanAnalysis {
+  investorCode: string;
+  companyName: string;
+  exchange: string;
+  buyQty: number;
+  sellQty: number;
+  netQty: number;
+  buyAmount: number;
+  sellAmount: number;
+  buyAvgPrice: number;
+  saleAvgPrice: number;
+  netGainLoss: number;
 }
 
 export interface MarketNegativeEquityHoldingScrip {

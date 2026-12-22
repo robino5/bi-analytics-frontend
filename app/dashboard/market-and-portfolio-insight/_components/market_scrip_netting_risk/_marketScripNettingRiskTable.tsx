@@ -14,6 +14,7 @@ import {
   useReactTable,
   VisibilityState,
 } from "@tanstack/react-table";
+import { X } from "lucide-react";
 
 import { numberToMillionsString } from "@/lib/utils";
 import {
@@ -25,9 +26,10 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { MarketScripNettingRisk } from "../../types";
-import { marketScripNettingRiskColumns } from "./_marketScripNettingRiskTableColumns";
+import { getMarketScripNettingRiskColumns } from "./_marketScripNettingRiskTableColumns";
 import { DataTablePagination } from "./_marketScripNettingRiskTablePagination";
 import { DataTableToolbar } from "./_marketScripNettingRiskTableToolbar";
+import MarketSnDrilldownPlanAnalysisTable from "./MarketSnDrilldownPlanAnalysisTable";
 
 interface MarketScripNettingRiskDataTableProps {
   data: MarketScripNettingRisk[];
@@ -44,14 +46,26 @@ export function MarketScripNettingRiskDataTable({
   const [sorting, setSorting] = React.useState<SortingState>([
     { id: "incrementOfLoan", desc: true },
   ]);
+  const [selectedInvestorCode, setSelectedInvestorCode] = React.useState<
+    string | null
+  >(null);
+  const columns = React.useMemo(
+    () =>
+      getMarketScripNettingRiskColumns(selectedInvestorCode, (investorCode) =>
+        setSelectedInvestorCode((current) =>
+          current === investorCode ? null : investorCode,
+        ),
+      ),
+    [selectedInvestorCode],
+  );
 
   const table = useReactTable({
     data,
-    columns: marketScripNettingRiskColumns,
+    columns,
     initialState: {
       pagination: {
         pageIndex: 0,
-        pageSize: 10,
+        pageSize: 20,
       },
     },
     state: {
@@ -133,26 +147,65 @@ export function MarketScripNettingRiskDataTable({
             </TableHeader>
             <TableBody> 
               {table.getRowModel().rows.length ? (
-                table.getRowModel().rows.map((row, index) => (
-                  <TableRow
-                    key={row.id}
-                    className={`${
-                      index % 2 === 0 ? "bg-table-odd-row" : "bg-table-even-row"
-                    } hover:bg-green-300 transition-all duration-300`}
-                  >
-                    {row.getVisibleCells().map((cell) => (
-                      <TableCell
-                        key={cell.id}
-                        className="whitespace-normal break-words border p-1 text-[0.8rem]"
+                table.getRowModel().rows.map((row, index) => {
+                  const isSelected =
+                    selectedInvestorCode === row.original.investorCode;
+
+                  return (
+                    <React.Fragment key={row.id}>
+                      <TableRow
+                        className={`${
+                          index % 2 === 0
+                            ? "bg-table-odd-row"
+                            : "bg-table-even-row"
+                        } hover:bg-green-300 transition-all duration-300`}
                       >
-                        {flexRender(
-                          cell.column.columnDef.cell,
-                          cell.getContext()
-                        )}
-                      </TableCell>
-                    ))}
-                  </TableRow>
-                ))
+                        {row.getVisibleCells().map((cell) => (
+                          <TableCell
+                            key={cell.id}
+                            className={`whitespace-normal break-words border p-1 text-[0.8rem] ${
+                              cell.column.id === "buySaleNetAmount"
+                                ? row.original.buySaleNetAmount > 0
+                                  ? "text-red-700"
+                                  : row.original.buySaleNetAmount < 0
+                                    ? "text-green-700"
+                                    : ""
+                                : ""
+                            }`}
+                          >
+                            {flexRender(
+                              cell.column.columnDef.cell,
+                              cell.getContext(),
+                            )}
+                          </TableCell>
+                        ))}
+                      </TableRow>
+                      {isSelected && (
+                        <TableRow>
+                          <TableCell
+                            colSpan={visibleColumns.length}
+                            className="min-w-0 max-w-full bg-muted/30"
+                          >
+                            <div className="mb-2 flex justify-end">
+                              <button
+                                type="button"
+                                className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-red-600 text-white transition-colors hover:bg-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
+                                onClick={() => setSelectedInvestorCode(null)}
+                                aria-label={`Close company details for ${row.original.investorCode}`}
+                              >
+                                <X aria-hidden="true" className="h-4 w-4" />
+                              </button>
+                            </div>
+                            <MarketSnDrilldownPlanAnalysisTable
+                              investorCode={row.original.investorCode}
+                              id={`company-details-${row.original.investorCode}`}
+                            />
+                          </TableCell>
+                        </TableRow>
+                      )}
+                    </React.Fragment>
+                  );
+                })
               ) : (
                 <TableRow>
                   <TableCell
