@@ -7,6 +7,7 @@ import {
   EventTypeCount,
   MarketNegativeEquityHoldingInvestor,
   MarketNegativeEquityHoldingScrip,
+  MarketSnDrilldownPlanAnalysis,
   MarketScripNettingRisk,
   MarketSpotDataInvestorDrilldown,
   MarketZGroupDataInvestorDrilldown,
@@ -34,6 +35,18 @@ class MarketAndTradeInsightAPI extends Common {
   getMarketScripNettingRisk(signal?: AbortSignal) {
     return this.http.get<IResponse<MarketScripNettingRisk[]>>(
       "dashboards/market-scrip-netting-risk-analysis/",
+      { signal },
+    );
+  }
+
+  getMarketSnDrilldownPlanAnalysis(
+    investorCode: string,
+    signal?: AbortSignal,
+  ) {
+    const params = new URLSearchParams({ investor_code: investorCode });
+
+    return this.http.get<IResponse<MarketSnDrilldownPlanAnalysis[]>>(
+      `dashboards/market-sn-drilldown-pl-analysis/?${params.toString()}`,
       { signal },
     );
   }

@@ -195,12 +195,15 @@ export default function MarketAndTradeInsightPage() {
         <Card className="col-span-12 mb-2 mt-2 w-full min-w-0 max-w-full overflow-hidden bg-[#033e4a] shadow-xl">
           <CardHeader className="bg-gradient-to-r from-teal-900 via-teal-600 to-teal-800 p-2 rounded-tl-lg rounded-tr-lg">
             <CardTitle className="flex items-center gap-2 text-white text-lg">
-              Scrip Netting Risk <LiveIndicator />
+              Monitoring of Scrip netting and fund using
             </CardTitle>
             <p className="text-lg font-bold text-amber-200">
               Overall: {marketScripNettingRisk?.data?.length ?? 0} Investors
               {" | "}LBSL Fund:{" "}
               {numberToMillionsString(totalIncrementOfLoan)}
+            </p>
+                <p className="text-lg font-bold text-red-500">
+              This board is under development.
             </p>
           </CardHeader>
           <CardContent className="mt-3 w-full min-w-0 max-w-full overflow-hidden">
