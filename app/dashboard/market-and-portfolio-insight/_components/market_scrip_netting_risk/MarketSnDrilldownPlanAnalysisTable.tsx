@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowDown, ArrowUp, ArrowUpDown, Loader2 } from "lucide-react";
 import {
@@ -26,7 +26,7 @@ type SortState = {
 
 const columns: {
   key: keyof MarketSnDrilldownPlanAnalysis;
-  label: string;
+  label: ReactNode;
   alignRight?: boolean;
 }[] = [
   { key: "investorCode", label: "Investor Code" },
@@ -34,10 +34,12 @@ const columns: {
   { key: "exchange", label: "Exchange" },
   { key: "buyQty", label: "Buy Qty", alignRight: true },
   { key: "sellQty", label: "Sell Qty", alignRight: true },
-  { key: "netQty", label: "Net Qty", alignRight: true },
-  { key: "buyAvgPrice", label: "Buy Avg. Price", alignRight: true },
-  { key: "saleAvgPrice", label: "Sale Avg. Price", alignRight: true },
-  { key: "netGainLoss", label: "Net Gain/Loss", alignRight: true },
+  { key: "nettedQty", label: "Netted Qty", alignRight: true },
+  { key: "leftover_RecvQty",label: (<span>Leftover <br />Recv Qty </span>),alignRight: true,},
+  { key: "leftoverPayQty", label: (<span>Leftover<br />Pay Qty </span>), alignRight: true, },
+  { key: "buyAvgPrice",label: (<span>Buy<br />Avg. Price</span>), alignRight: true,},
+  { key: "saleAvgPrice",label: ( <span>Sale<br />Avg. Price</span>),alignRight: true, },
+  { key: "netGainLoss",label: ( <span>Realized<br /> Gain/Loss </span>  ),alignRight: true,},
 ];
 
 const formatNumber = (value: number, maximumFractionDigits = 2) =>
@@ -180,7 +182,13 @@ export default function MarketSnDrilldownPlanAnalysisTable({
                     {formatNumber(record.sellQty, 0)}
                   </TableCell>
                   <TableCell className="whitespace-normal break-words text-right tabular-nums">
-                    {formatNumber(record.netQty, 0)}
+                    {formatNumber(record.nettedQty, 0)}
+                  </TableCell>
+                  <TableCell className="whitespace-normal break-words text-right tabular-nums">
+                    {formatNumber(record.leftover_RecvQty, 0)}
+                  </TableCell>
+                  <TableCell className="whitespace-normal break-words text-right tabular-nums">
+                    {formatNumber(record.leftoverPayQty, 0)}
                   </TableCell>
                   <TableCell className="whitespace-normal break-words text-right tabular-nums">
                     {formatNumber(record.buyAvgPrice)}

@@ -58,7 +58,9 @@ export interface MarketSnDrilldownPlanAnalysis {
   exchange: string;
   buyQty: number;
   sellQty: number;
-  netQty: number;
+  nettedQty: number;
+  leftover_RecvQty: number;
+  leftoverPayQty: number;
   buyAmount: number;
   sellAmount: number;
   buyAvgPrice: number;
