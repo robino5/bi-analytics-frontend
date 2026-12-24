@@ -32,6 +32,7 @@ const columns: {
   { key: "investorCode", label: "Investor Code" },
   { key: "companyName", label: "Script Name" },
   { key: "exchange", label: "Exchange" },
+  { key: "maturedQty", label: "Matured Qty", alignRight: true },
   { key: "buyQty", label: "Buy Qty", alignRight: true },
   { key: "sellQty", label: "Sell Qty", alignRight: true },
   { key: "nettedQty", label: "Netted Qty", alignRight: true },
@@ -174,6 +175,9 @@ export default function MarketSnDrilldownPlanAnalysisTable({
                   </TableCell>
                   <TableCell className="whitespace-normal break-words">
                     {record.exchange}
+                  </TableCell>
+                  <TableCell className="whitespace-normal break-words text-right tabular-nums">
+                    {formatNumber(record.maturedQty, 0)}
                   </TableCell>
                   <TableCell className="whitespace-normal break-words text-right tabular-nums">
                     {formatNumber(record.buyQty, 0)}

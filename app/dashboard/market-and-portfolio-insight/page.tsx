@@ -193,7 +193,16 @@ export default function MarketAndTradeInsightPage() {
           />
         )}
         <Card className="col-span-12 mb-2 mt-2 w-full min-w-0 max-w-full overflow-hidden bg-[#033e4a] shadow-xl">
-          <CardHeader className="bg-gradient-to-r from-teal-900 via-teal-600 to-teal-800 p-2 rounded-tl-lg rounded-tr-lg">
+          <CardHeader className="relative bg-gradient-to-r from-teal-900 via-teal-600 to-teal-800 p-2 pr-10 rounded-tl-lg rounded-tr-lg">
+            <a
+              href={`${apiBaseUrl}/dashboards/market-scrip-netting-risk-analysis-csv/`}
+              download="market-scrip-netting-risk-analysis.csv"
+              aria-label="Download Market Scrip Netting Risk CSV"
+              title="Download Market Scrip Netting Risk CSV"
+              className="absolute right-2 top-3 inline-flex items-center text-white transition-opacity hover:opacity-75"
+            >
+              <Download className="h-5 w-5" />
+            </a>
             <CardTitle className="flex items-center gap-2 text-white text-lg">
               Monitoring of Scrip netting and fund using
             </CardTitle>
