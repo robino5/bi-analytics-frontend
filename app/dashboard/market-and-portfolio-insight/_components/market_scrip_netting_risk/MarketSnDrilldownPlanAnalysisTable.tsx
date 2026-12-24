@@ -27,20 +27,20 @@ type SortState = {
 const columns: {
   key: keyof MarketSnDrilldownPlanAnalysis;
   label: ReactNode;
-  alignRight?: boolean;
+  alignCenter?: boolean;
 }[] = [
   { key: "investorCode", label: "Investor Code" },
   { key: "companyName", label: "Script Name" },
-  { key: "exchange", label: "Exchange" },
-  { key: "maturedQty", label: "Matured Qty", alignRight: true },
-  { key: "buyQty", label: "Buy Qty", alignRight: true },
-  { key: "sellQty", label: "Sell Qty", alignRight: true },
-  { key: "nettedQty", label: "Netted Qty", alignRight: true },
-  { key: "leftover_RecvQty",label: (<span>Leftover <br />Recv Qty </span>),alignRight: true,},
-  { key: "leftoverPayQty", label: (<span>Leftover<br />Pay Qty </span>), alignRight: true, },
-  { key: "buyAvgPrice",label: (<span>Buy<br />Avg. Price</span>), alignRight: true,},
-  { key: "saleAvgPrice",label: ( <span>Sale<br />Avg. Price</span>),alignRight: true, },
-  { key: "netGainLoss",label: ( <span>Realized<br /> Gain/Loss </span>  ),alignRight: true,},
+  { key: "exchange", label: "Exchange" , alignCenter: true},
+  { key: "maturedQty", label: "Matured Qty", alignCenter: true },
+  { key: "buyQty", label: "Buy Qty", alignCenter: true },
+  { key: "sellQty", label: "Sell Qty", alignCenter: true },
+  { key: "nettedQty", label: "Netted Qty", alignCenter: true },
+  { key: "leftover_RecvQty",label: (<span>Leftover <br />Pay Out </span>),alignCenter: true,},
+  { key: "leftoverPayQty", label: (<span>Leftover<br />Pay In </span>), alignCenter: true, },
+  { key: "buyAvgPrice",label: (<span>Buy<br />Avg. Price</span>), alignCenter: true,},
+  { key: "saleAvgPrice",label: ( <span>Sale<br />Avg. Price</span>),alignCenter: true, },
+  { key: "netGainLoss",label: ( <span>Realized<br /> Gain/Loss </span>  ),alignCenter: true,},
 ];
 
 const formatNumber = (value: number, maximumFractionDigits = 2) =>
@@ -124,13 +124,13 @@ export default function MarketSnDrilldownPlanAnalysisTable({
                         : "none"
                     }
                     className={`whitespace-normal break-words bg-teal-900 p-2 font-bold text-white ${
-                      column.alignRight ? "text-right" : ""
+                      column.alignCenter ? "text-center" : ""
                     }`}
                   >
                     <button
                       type="button"
                       className={`inline-flex w-full items-center gap-1 whitespace-normal break-words ${
-                        column.alignRight ? "justify-end" : "justify-start"
+                        column.alignCenter ? "justify-center" : "justify-start"
                       }`}
                       onClick={() =>
                         setSort((current) =>
@@ -173,35 +173,35 @@ export default function MarketSnDrilldownPlanAnalysisTable({
                   <TableCell className="whitespace-normal break-words">
                     {record.companyName}
                   </TableCell>
-                  <TableCell className="whitespace-normal break-words">
+                  <TableCell className="whitespace-normal text-center break-words">
                     {record.exchange}
-                  </TableCell>
-                  <TableCell className="whitespace-normal break-words text-right tabular-nums">
+                  </TableCell>7
+                  <TableCell className="whitespace-normal break-words text-center tabular-nums">
                     {formatNumber(record.maturedQty, 0)}
                   </TableCell>
-                  <TableCell className="whitespace-normal break-words text-right tabular-nums">
+                  <TableCell className="whitespace-normal break-words text-center tabular-nums">
                     {formatNumber(record.buyQty, 0)}
                   </TableCell>
-                  <TableCell className="whitespace-normal break-words text-right tabular-nums">
+                  <TableCell className="whitespace-normal break-words text-center tabular-nums">
                     {formatNumber(record.sellQty, 0)}
                   </TableCell>
-                  <TableCell className="whitespace-normal break-words text-right tabular-nums">
+                  <TableCell className="whitespace-normal break-words text-center tabular-nums">
                     {formatNumber(record.nettedQty, 0)}
                   </TableCell>
-                  <TableCell className="whitespace-normal break-words text-right tabular-nums">
+                  <TableCell className="whitespace-normal break-words text-center tabular-nums">
                     {formatNumber(record.leftover_RecvQty, 0)}
                   </TableCell>
-                  <TableCell className="whitespace-normal break-words text-right tabular-nums">
+                  <TableCell className="whitespace-normal break-words text-center tabular-nums">
                     {formatNumber(record.leftoverPayQty, 0)}
                   </TableCell>
-                  <TableCell className="whitespace-normal break-words text-right tabular-nums">
+                  <TableCell className="whitespace-normal break-words text-center tabular-nums">
                     {formatNumber(record.buyAvgPrice)}
                   </TableCell>
-                  <TableCell className="whitespace-normal break-words text-right tabular-nums">
+                  <TableCell className="whitespace-normal break-words text-center tabular-nums">
                     {formatNumber(record.saleAvgPrice)}
                   </TableCell>
                   <TableCell
-                    className={`whitespace-normal break-words text-right tabular-nums ${
+                    className={`whitespace-normal break-words text-center tabular-nums ${
                       record.netGainLoss > 0
                         ? " "
                         : record.netGainLoss < 0
