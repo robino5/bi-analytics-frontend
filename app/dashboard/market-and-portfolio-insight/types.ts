@@ -56,6 +56,7 @@ export interface MarketSnDrilldownPlanAnalysis {
   investorCode: string;
   companyName: string;
   exchange: string;
+  maturedQty: number;
   buyQty: number;
   sellQty: number;
   nettedQty: number;
