@@ -109,6 +109,45 @@ export default function MarketAndTradeInsightPage() {
         Note: This page is currently under development.
       </p> */}
       <div className="grid grid-cols-12 gap-3 mt-2">
+        <Card className="col-span-12 mb-2 mt-2 w-full min-w-0 max-w-full overflow-hidden bg-[#033e4a] shadow-xl">
+          <CardHeader className="relative bg-gradient-to-r from-teal-900 via-teal-600 to-teal-800 p-2 pr-10 rounded-tl-lg rounded-tr-lg">
+            <a
+              href={`${apiBaseUrl}/dashboards/market-scrip-netting-risk-analysis-csv/`}
+              download="market-scrip-netting-risk-analysis.csv"
+              aria-label="Download Market Scrip Netting Risk CSV"
+              title="Download Market Scrip Netting Risk CSV"
+              className="absolute right-2 top-3 inline-flex items-center text-white transition-opacity hover:opacity-75"
+            >
+              <Download className="h-5 w-5" />
+            </a>
+            <CardTitle className="flex items-center gap-2 text-white text-lg">
+              Monitoring of Scrip netting and fund using <LiveIndicator />
+            </CardTitle>
+            <p className="text-lg font-bold text-amber-200">
+              Overall: {marketScripNettingRisk?.data?.length ?? 0} Investors
+              {" | "}LBSL Fund: {numberToMillionsString(totalIncrementOfLoan)}
+            </p>
+          </CardHeader>
+          <CardContent className="mt-3 w-full min-w-0 max-w-full overflow-hidden">
+            {marketScripNettingRiskError ? (
+              <p role="alert" className="text-sm text-red-600">
+                Unable to load scrip netting risk data.
+              </p>
+            ) : marketScripNettingRiskLoading ? (
+              <p className="py-6 text-center text-white">
+                Loading scrip netting risk data...
+              </p>
+            ) : marketScripNettingRisk?.data?.length ? (
+              <MarketScripNettingRiskDataTable
+                data={marketScripNettingRisk.data}
+              />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center py-6 text-center text-white">
+                No Data Found
+              </div>
+            )}
+          </CardContent>
+        </Card>
         {marketSpotInvestorDrilldown ? (
           <Card className="col-span-12 mb-2 mt-2 w-full min-w-0 max-w-full overflow-hidden bg-[#033e4a] shadow-xl">
             <CardHeader className="relative bg-gradient-to-r from-teal-900 via-teal-600 to-teal-800 p-2 pr-10 rounded-tl-lg rounded-tr-lg">
@@ -116,7 +155,8 @@ export default function MarketAndTradeInsightPage() {
                 Monitoring of LBS Spot buy and fund using <LiveIndicator />
               </CardTitle>
               <p className="text-lg font-bold text-amber-200">
-                Overall: {marketSpotInvestorDrilldown?.data?.length ?? 0} Clients
+                Overall: {marketSpotInvestorDrilldown?.data?.length ?? 0}{" "}
+                Clients
                 {" | "} {totalSpotInvestorCompanies} Companies
                 {" | "}LBSL Fund:{" "}
                 {numberToMillionsString(totalUsedExcessLbslFund)}
@@ -159,7 +199,8 @@ export default function MarketAndTradeInsightPage() {
                 Monitoring of LBS Z-Group buy and fund using <LiveIndicator />
               </CardTitle>
               <p className="text-lg font-bold text-amber-200">
-                Overall: {marketZGroupInvestorDrilldown?.data?.length ?? 0} Clients
+                Overall: {marketZGroupInvestorDrilldown?.data?.length ?? 0}{" "}
+                Clients
                 {" | "} {totalZGroupInvestorCompanies} Companies
                 {" | "}LBSL Fund:{" "}
                 {numberToMillionsString(totalZGroupUsedExcessLbslFund)}
@@ -192,58 +233,15 @@ export default function MarketAndTradeInsightPage() {
             className="col-span-12 mb-2 mt-2 shadow-xl"
           />
         )}
-        <Card className="col-span-12 mb-2 mt-2 w-full min-w-0 max-w-full overflow-hidden bg-[#033e4a] shadow-xl">
-          <CardHeader className="relative bg-gradient-to-r from-teal-900 via-teal-600 to-teal-800 p-2 pr-10 rounded-tl-lg rounded-tr-lg">
-            <a
-              href={`${apiBaseUrl}/dashboards/market-scrip-netting-risk-analysis-csv/`}
-              download="market-scrip-netting-risk-analysis.csv"
-              aria-label="Download Market Scrip Netting Risk CSV"
-              title="Download Market Scrip Netting Risk CSV"
-              className="absolute right-2 top-3 inline-flex items-center text-white transition-opacity hover:opacity-75"
-            >
-              <Download className="h-5 w-5" />
-            </a>
-            <CardTitle className="flex items-center gap-2 text-white text-lg">
-              Monitoring of Scrip netting and fund using
-            </CardTitle>
-            <p className="text-lg font-bold text-amber-200">
-              Overall: {marketScripNettingRisk?.data?.length ?? 0} Investors
-              {" | "}LBSL Fund:{" "}
-              {numberToMillionsString(totalIncrementOfLoan)}
-            </p>
-                <p className="text-lg font-bold text-red-500">
-              This board is under development.
-            </p>
-          </CardHeader>
-          <CardContent className="mt-3 w-full min-w-0 max-w-full overflow-hidden">
-            {marketScripNettingRiskError ? (
-              <p role="alert" className="text-sm text-red-600">
-                Unable to load scrip netting risk data.
-              </p>
-            ) : marketScripNettingRiskLoading ? (
-              <p className="py-6 text-center text-white">
-                Loading scrip netting risk data...
-              </p>
-            ) : marketScripNettingRisk?.data?.length ? (
-              <MarketScripNettingRiskDataTable
-                data={marketScripNettingRisk.data}
-              />
-            ) : (
-              <div className="flex h-full w-full items-center justify-center py-6 text-center text-white">
-                No Data Found
-              </div>
-            )}
-          </CardContent>
-        </Card>
         <Card className="col-span-12 md:col-span-12 shadow-xl bg-[#033e4a]">
           <CardHeader className="bg-gradient-to-r from-teal-900 via-teal-600 to-teal-800 p-2 rounded-tl-lg rounded-tr-lg">
             <CardTitle className="text-white text-md text-lg flex items-center gap-2">
               Market Negative Equity Holding
             </CardTitle>
             <p className="text-lg font-bold text-amber-200">
-              Overall: {new Intl.NumberFormat("en-BD").format(totalInvestors)} Clients
+              Overall: {new Intl.NumberFormat("en-BD").format(totalInvestors)}{" "}
+              Clients
               {" | "} {records.length} Companies
-              
             </p>
           </CardHeader>
           <CardContent className="mt-3">

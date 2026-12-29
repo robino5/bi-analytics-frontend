@@ -32,7 +32,8 @@ export interface BoardWiseTurnoverData {
     exchTotalMarket: number;      
     lbslMarketAll: number;         
     foreign: number ;       
-    netIncome: number;           
+    netIncome: number;   
+    scriptNettingTo: number;        
 }
 
 export interface MarketShareSME {

@@ -175,7 +175,7 @@ export default function MarketSnDrilldownPlanAnalysisTable({
                   </TableCell>
                   <TableCell className="whitespace-normal text-center break-words">
                     {record.exchange}
-                  </TableCell>7
+                  </TableCell>
                   <TableCell className="whitespace-normal break-words text-center tabular-nums">
                     {formatNumber(record.maturedQty, 0)}
                   </TableCell>
