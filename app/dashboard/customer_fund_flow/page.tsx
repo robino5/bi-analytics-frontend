@@ -196,7 +196,6 @@ export default function CustomerFundFlowDashboardPage() {
                 }
               }
             />
-
             <ModeWiseWithdraw
               title="Withdrawal Today - Type Wise"
               data={
@@ -213,7 +212,6 @@ export default function CustomerFundFlowDashboardPage() {
               }
               color="red-500"
             />
-
             <Card className="border-[2px] border-green-500 bg-[#033e4a]">
               <CardHeader className="bg-gradient-to-r from-teal-700 via-cyan-600 to-sky-700 p-3">
                 <CardTitle className="text-lg text-white">

@@ -36,6 +36,7 @@ interface MarketShareLBSl {
   lbslMarketAll: number;
   foreign: number;
   netIncome: number;
+  scriptNettingTo: number;
 }
 
 interface Props {
@@ -54,6 +55,7 @@ export default function DetailsMarketShareLBSL({ datalist,blockMarketShare  }: P
     { label: "LBSL Total Turnover", value: datalist.lbslTotalTurnover },
     { label: "EXCH Total Market TO", value: datalist.exchTotalMarket },
     { label: "LBSL Market % (DSE+CSE)", value: datalist.lbslMarketAll },
+    { label: "Scrip Netting Turnover", value: datalist.scriptNettingTo },
     { label: "Foreign", value: datalist.foreign },
     { label: "Net Income Today", value: datalist.netIncome },
   ];
